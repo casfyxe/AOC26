@@ -23,5 +23,9 @@ foreach (var i in sortedDict)
 {
     Console.WriteLine($"{i.Key}: {i.Value} instances");
 }
+Console.WriteLine($"Part 1:");
 Console.WriteLine($"Therefore, the three most common IDs are: {sortedDict.ElementAt(IDDict.Count-1)}, {sortedDict.ElementAt(IDDict.Count-2)}, {sortedDict.ElementAt(IDDict.Count-3)}");
 Console.WriteLine($"Multiplied, we get: {sortedDict.ElementAt(IDDict.Count-1).Key * sortedDict.ElementAt(IDDict.Count-2).Key * sortedDict.ElementAt(IDDict.Count-3).Key}");
+Console.WriteLine($"Part 2:");
+Console.WriteLine($"And the three least common IDs are: {sortedDict.ElementAt(0)}, {sortedDict.ElementAt(1)}, {sortedDict.ElementAt(2)}");
+Console.WriteLine($"Multiplied, we get: {sortedDict.ElementAt(0).Key * sortedDict.ElementAt(1).Key * sortedDict.ElementAt(2).Key}");
