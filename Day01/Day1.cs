@@ -17,9 +17,11 @@ foreach (string line in File.ReadLines(@"D:\AOC26\Day01\input.txt"))
         }
     }
 }
-Console.WriteLine($"Dictionary has {IDDict.Capacity} unique entries");
+Console.WriteLine($"Dictionary has {IDDict.Count} unique entries");
 var sortedDict = from entry in IDDict orderby entry.Value ascending select entry;
 foreach (var i in sortedDict)
 {
     Console.WriteLine($"{i.Key}: {i.Value} instances");
 }
+Console.WriteLine($"Therefore, the three most common IDs are: {sortedDict.ElementAt(IDDict.Count-1)}, {sortedDict.ElementAt(IDDict.Count-2)}, {sortedDict.ElementAt(IDDict.Count-3)}");
+Console.WriteLine($"Multiplied, we get: {sortedDict.ElementAt(IDDict.Count-1).Key * sortedDict.ElementAt(IDDict.Count-2).Key * sortedDict.ElementAt(IDDict.Count-3).Key}");
