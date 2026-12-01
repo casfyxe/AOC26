@@ -18,7 +18,8 @@ foreach (string line in File.ReadLines(@"D:\AOC26\Day01\input.txt"))
     }
 }
 Console.WriteLine($"Dictionary has {IDDict.Capacity} unique entries");
-foreach (var i in IDDict)
+var sortedDict = from entry in IDDict orderby entry.Value ascending select entry;
+foreach (var i in sortedDict)
 {
     Console.WriteLine($"{i.Key}: {i.Value} instances");
 }
